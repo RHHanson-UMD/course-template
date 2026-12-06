@@ -40,7 +40,7 @@ Run `npm test` (Node 20+) for independent correctness, incorrectness, invalid in
 ## Lessons from the first three courses
 
 - Keep one pure generator module per figure with an independent test.
-- Each section cites the textbook chapter or section it covers (where the course lists a textbook) and links at least one open source. Course sites show no dates and no lesson or lecture numbers. Order lessons by material progression.
+- Each section cites the textbook chapter or section it covers (where the course lists a textbook) and links at least one open source. Course sites show no dates and no lesson or lecture numbers. Order lessons in the course's teaching order (the sequence `site/assets/course-sequence.js` records). Parts are topic labels over consecutive runs of lessons. Match the course's notation, terminology, conventions and proof approach; where an open source uses a different convention, say so neutrally ("Some references write …; this page uses …"). Write all text, examples and figures as original work: never copy or closely paraphrase course documents, slide layouts, figures, worked examples, homework or exam material.
 - Link source material instead of copying restricted documents or artwork.
 - Validate local anchors, labels, scripts and relative deployment paths.
 - Keep one rights/takedown link in every page footer.
@@ -49,10 +49,10 @@ Run `npm test` (Node 20+) for independent correctness, incorrectness, invalid in
 - Check keyboard use, remembered themes and print output explicitly.
 - Verify the actual live Pages URL after deployment.
 
-## Material progression and resources
+## Course teaching order and resources
 
 Edit `site/assets/course-sequence.js` to group lesson links into parts in the
-order that their ideas build. Run `npm run build:sequence` to regenerate the
+course's teaching order. Parts label consecutive runs of lessons. Run `npm run build:sequence` to regenerate the
 index catalog and each lesson's Builds on / Next bar. Use the same repeated
 `<!-- lesson-sequence -->` marker at both ends of the managed bar; keep prose
 outside it. The generator also refreshes the Resources page.

@@ -6,7 +6,7 @@ const rules=[
   /\blecture\s+of\b/i,
   new RegExp(`\\b${month}\\.?\\s+\\d{1,2}\\b`,'i'),
   new RegExp(`\\b\\d{1,2}\\s+${month}\\b`,'i'),
-  /(?<![\d/])(?:0?[1-9]|1[0-2])\/(?:0?[1-9]|[12]\d|3[01])(?![\d/])/,
+  /(?<![\d/])(?:0?[1-9]|1[0-2])\/(?:0?[1-9]|[12]\d|3[01])\/(?:\d{4}|\d{2})(?![\d/])/,
   /\b\d{4}-\d{2}-\d{2}\b/,
 ];
 export function inspectedText(source){
