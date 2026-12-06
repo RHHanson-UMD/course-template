@@ -40,3 +40,17 @@ Before creating a public commit, PR, Issue, comment, artifact, or Pages deployme
 6. **New repositories:** Copy this policy, the pinned-workflow baseline, secret scanning and publication guard into every new course repo before enabling Pages.
 
 The automated \`scripts/check_publication.py\` gate blocks common accidental disclosure paths, selected restricted file formats, private course-storage URLs, and unsafe workflow references. It cannot determine copyright ownership or detect every secret; maintain human rights/security review as a separate requirement.
+
+## Platform targets
+
+Primary: GitHub Pages built by Actions on `ubuntu-latest`. Secondary: a Linux
+static file server. Local Windows is not a target; a Windows-only CRLF or code-page
+failure is not a blocker. Linux CI and a live Pages check decide readiness.
+
+## Starter maintenance checklist
+
+- Replace `COURSE-XXX` everywhere, including the mastery localStorage key.
+- Record each new image in `content/figures.json` and retain the footer rights link.
+- Run `npm test` before each PR and keep standards pinned through `docs/STANDARDS.md`.
+- Keep one pure generator per figure with independent checks; use the review page
+  only as a small scaffold, not a source of course-specific content.
