@@ -35,11 +35,13 @@ export function sourceUsage(files, sourceData, sequence) {
     if(!name.endsWith('.html')||name==='resources.html')continue;
     const main=text.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1]||'';
     const sources=new Map();
-    // Only page content supplies citations. Navigation/footer links are not sources.
-    for(const {tag,attributes:a} of html(main.replace(/<nav\b[^>]*>[\s\S]*?<\/nav>/gi,'')).tags){
+    // Registered or explicitly marked sources are discovered anywhere on a page.
+    // Unregistered lesson-content references also fail until a licence is supplied.
+    const contentLinks=new Set(html(main.replace(/<nav\b[^>]*>[\s\S]*?<\/nav>/gi,'')).tags.filter(t=>t.tag==='a').map(t=>t.attributes.href));
+    for(const {tag,attributes:a} of html(text).tags){
       if(tag!=='a'||!a.href||!/^https?:\/\//i.test(a.href))continue;
       const url=a.href.replaceAll('&amp;','&');
-      if(lessonNames.has(name)||'data-open-source' in a||registry.has(url)){
+      if(registry.has(url)||'data-open-source' in a||(lessonNames.has(name)&&contentLinks.has(a.href))){
         if(!registry.has(url))throw new Error(`${name}: source needs a title and licence: ${url}`);
         sources.set(url,registry.get(url));
       }

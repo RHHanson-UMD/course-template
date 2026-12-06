@@ -24,7 +24,7 @@ test('all lesson references appear with licences under their page on Resources',
 });
 test('resource inventory is fresh, deterministic, page-grouped and excludes navigation',()=>{
  assert.equal(resourcesOutput(files,registry).get('resources.html'),files.get('resources.html'));
- const changed=new Map(files);changed.set('about.html','<main><a data-open-source href="https://open.example/topic">Topic</a></main>');
+ const changed=new Map(files);changed.set('about.html','<main><h1>About the references</h1></main><footer><a data-open-source href="https://open.example/topic">Topic</a></footer>');
  assert.throws(()=>sourceUsage(changed,registry,courseSequence),/needs a title and licence/);
  const sources={sources:[...registry.sources,{url:'https://open.example/topic',title:'Topic',license:'CC0 1.0'}]};
  assert.ok(sourceUsage(changed,sources,courseSequence).some(g=>g.name==='about.html'));
