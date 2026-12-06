@@ -40,7 +40,7 @@ Run `npm test` (Node 20+) for independent correctness, incorrectness, invalid in
 ## Lessons from the first three courses
 
 - Keep one pure generator module per figure with an independent test.
-- Cite a neutral source identifier/date and an open reference in each section.
+- Each section cites the textbook chapter or section it covers (where the course lists a textbook) and links at least one open source. Course sites show no dates and no lesson or lecture numbers. Order lessons by material progression.
 - Link source material instead of copying restricted documents or artwork.
 - Validate local anchors, labels, scripts and relative deployment paths.
 - Keep one rights/takedown link in every page footer.
@@ -48,3 +48,24 @@ Run `npm test` (Node 20+) for independent correctness, incorrectness, invalid in
 - Keep review checklists local to the device and provide a Clear control.
 - Check keyboard use, remembered themes and print output explicitly.
 - Verify the actual live Pages URL after deployment.
+
+## Material progression and resources
+
+Edit `site/assets/course-sequence.js` to group lesson links into parts in the
+order that their ideas build. Run `npm run build:sequence` to regenerate the
+index catalog and each lesson's Builds on / Next bar. Use the same repeated
+`<!-- lesson-sequence -->` marker at both ends of the managed bar; keep prose
+outside it. The generator also refreshes the Resources page.
+
+Record open-source URLs, titles and licences in `content/open-sources.json`.
+Every external reference in a lesson's main content must have a record. On
+other pages, mark source anchors with `data-open-source`; registered URLs are
+also discovered automatically. Navigation and rights links are not citations.
+`npm run build:resources` regenerates the page-grouped inventory. Add textbook
+citations only from the course's own reading list, and fill the cover-art
+provenance placeholder when replacing the template artwork.
+
+Run both generators and `npm test` before committing. The tests require the
+committed HTML to match fresh output, and check the wording in visible text and
+accessible labels. A standalone citation year is allowed. Preview resources
+and lesson navigation at 375 px and 1280 px before review.

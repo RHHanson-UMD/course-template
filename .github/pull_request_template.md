@@ -2,14 +2,16 @@
 
 ## Sources
 
-For each section: neutral citation such as “Lecture N (date), notes pp.” and an
-open-source link. Keep private materials and source URLs out of this public PR.
+Each section cites the textbook chapter or section it covers (where the course lists a textbook) and links at least one open source. Course sites show no dates and no lesson or lecture numbers. Order lessons by material progression.
 
 ## Checks run and where
 
 - Linux CI / local commands and results:
 - Browser at 375 px: done / not done
 - Browser at 1280 px: done / not done
+
+- [ ] No dates or Lecture/Lesson numbers in visible text.
+- [ ] New open sources added to resources.html.
 
 ## Figures added
 

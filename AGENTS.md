@@ -54,3 +54,5 @@ failure is not a blocker. Linux CI and a live Pages check decide readiness.
 - Run `npm test` before each PR and keep standards pinned through `docs/STANDARDS.md`.
 - Keep one pure generator per figure with independent checks; use the review page
   only as a small scaffold, not a source of course-specific content.
+
+- Each section cites the textbook chapter or section it covers (where the course lists a textbook) and links at least one open source. Course sites show no dates and no lesson or lecture numbers. Order lessons by material progression.

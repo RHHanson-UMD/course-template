@@ -12,3 +12,7 @@ To bump the pin, review the upstream change, update the SHA in links and the
 vendor directory, fetch byte-identical validator/schema files with their original
 scripts/schemas layout, update SHA256SUMS, run the vendored-file hash test and
 full suite, and describe the bump in the PR. Do not silently modify vendored code.
+
+## Material progression and citations
+
+Each section cites the textbook chapter or section it covers (where the course lists a textbook) and links at least one open source. Course sites show no dates and no lesson or lecture numbers. Order lessons by material progression.
