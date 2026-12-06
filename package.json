@@ -3,6 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test test/*.test.mjs",
+    "build:sequence": "node scripts/build-sequence.mjs",
+    "build:resources": "node scripts/build-resources.mjs"
   }
 }

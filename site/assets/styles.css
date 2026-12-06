@@ -48,3 +48,15 @@
 .footer-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}.footer-links{display:flex;flex-wrap:wrap;gap:1rem}
 @media(max-width:600px){.footer-row,.footer-links{flex-direction:column;align-items:flex-start}}
 @media print{header,nav,button,.skip-link{display:none!important}body{background:white;color:black}#reference-sheet{font-size:10pt;break-inside:avoid}.container{width:100%}.practice{padding:0}.practice-card{border:0;padding:0}a{color:inherit}}
+
+/* Material progression and page-grouped citations. */
+.part-heading{color:var(--mint);font-size:1.2rem;margin-top:2rem}
+.lesson-catalog{padding-left:1.25rem}.lesson-catalog li{margin:.65rem 0}
+.lesson-catalog a,.resources-page a,.source-citation a{text-decoration:underline;text-underline-offset:.2em}
+.lesson-sequence{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);padding-top:1.5rem;margin-top:2rem}
+.lesson-sequence>*{flex:1 1 12rem;min-width:0;overflow-wrap:anywhere}
+.lesson-sequence>:last-child{text-align:right}.lesson-sequence a{color:var(--mint);text-decoration:underline}
+.resources-page{max-width:900px;padding-top:3rem;padding-bottom:4rem;overflow-wrap:anywhere}
+.resources-page section{margin-block:2rem}.resources-page li{margin-block:1rem}.source-url{font-size:.85rem;color:var(--muted);margin-block:.25rem}
+.source-citation{font-size:.85rem;color:var(--muted);margin-top:1.5rem;overflow-wrap:anywhere}
+@media(max-width:600px){.nav-row{height:auto;min-height:72px;flex-wrap:wrap;padding-block:.75rem}.site-nav{flex-wrap:wrap;gap:.75rem}.lesson-sequence>:last-child{text-align:left}}
