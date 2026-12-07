@@ -69,7 +69,7 @@ for(const file of PAGES){
   expect(off,`${file}: left edges not aligned with the brand at ${edges.brand}px: ${JSON.stringify(edges)}`).toEqual(known('align',file));
 
   const rowLinks=await page.locator('.on-this-page a').count();
-  if(await page.locator('.on-this-page').count())expect(rowLinks,`${file}: on-this-page row links`).toBeGreaterThanOrEqual(1);
+  if(await page.locator('.on-this-page').count())expect(rowLinks,`${file}: on-this-page row links`).toBeGreaterThanOrEqual(2);
 
   const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
   const serious=result.violations.filter(v=>v.impact==='serious'||v.impact==='critical');
