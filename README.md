@@ -79,6 +79,15 @@ committed HTML to match fresh output, and check the wording in visible text and
 accessible labels. A standalone citation year is allowed. Preview resources
 and lesson navigation at 375 px and 1280 px before review.
 
+## Page layout and browser tests
+Every page uses one column, the header's 1180 px container: study pages (and a course's lesson pages) start on the
+same left edge as the brand and the study-tools bar, figures, tables and widgets may use the full width, and paragraph
+and list lines are capped at 75ch (rule at the end of `site/assets/styles.css`; a lesson page whose `main` uses its
+own class goes into that rule's selector). `browser/layout.spec.mjs` checks it in Chromium on every pull request:
+left edges within 1 px and a full-width column at 1280 px, prose near 75 characters, no horizontal overflow at 375 px.
+Run it with `npm ci && npx playwright install chromium && npm run test:browser`. In a new course repository set
+`base` in `browser/site.config.mjs` to `/COURSE-CODE/`.
+
 ## Navigation
 
 `site/assets/course-sequence.js` is the source for both the teaching order and
