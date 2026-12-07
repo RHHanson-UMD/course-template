@@ -8,6 +8,14 @@ The bundled Pages workflow intentionally **skips deployment in this starter repo
 
 ## Starting a course
 
+> **Start here: open the project-manager issue first.** Before any other work in a
+> new course repository, open an issue from the **Project manager** template
+> (`.github/ISSUE_TEMPLATE/project-manager.md`). Keep it open for the life of the
+> course. It is where progress is tracked: the current state of `main`, the last
+> verified Pages deployment, open PRs, blockers and next actions. Add a dated
+> checkpoint comment after each merge batch, and link every other issue and PR
+> from it.
+
 1. Replace `COURSE-XXX` with the course code in `site/index.html`.
 2. Replace `Course Title`, the description, and the topic map.
 3. Add interactive visualizations under `site/visualizations/`.
@@ -28,6 +36,7 @@ Run `npm test` (Node 20+) for independent correctness, incorrectness, invalid in
 
 ## Creation and validation checklist
 
+- Open the project-manager issue before anything else, and post a checkpoint comment after each merge batch.
 - Replace every `COURSE-XXX`, including `COURSE-XXX-mastery-v1` in review.html.
 - Keep standards pinned through `docs/STANDARDS.md`.
 - Record each image in `content/figures.json` and keep the footer rights link.

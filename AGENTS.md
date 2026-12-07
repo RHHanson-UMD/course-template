@@ -4,6 +4,7 @@ This repository is a starter for **one independent new course website per reposi
 
 ## Template creation checklist
 
+0. **First, open the project-manager issue** in the new course repository from `.github/ISSUE_TEMPLATE/project-manager.md`. Keep it open; it is the single place where progress is tracked. Update it with a checkpoint comment after each merge batch (main SHA, checks, verified deployment, merged PRs, next actions), and link every other issue and PR from it.
 1. Confirm `Settings > General > Template repository` is enabled for this starter (not verifiable by the presence of source files).
 2. Use **Use this template**, create a distinct repository and course chat; do not merge course repos.
 3. Update all `COURSE-XXX`, `Course Title`, description, topic placeholder and GitHub source link strings in `site/index.html`.
