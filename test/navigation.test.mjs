@@ -16,7 +16,7 @@ test('every HTML page shares exactly one normalized header and study-tools block
   assert.equal(text.split('<!-- site-nav -->').length,2,name);assert.equal(text.split('<!-- /site-nav -->').length,2,name);
   const block=text.split('<!-- site-nav -->')[1].split('<!-- /site-nav -->')[0];const normalized=normalize(name,block);
   expected??=normalized;assert.equal(normalized,expected,name);
-  for(const [label,labels] of [['Primary',['Topics','Study guide','Resources','Search']],['Study tools',['Mixed review','Reference sheet','Mastery checks']]]){
+  for(const [label,labels] of [['Primary',['Topics','Study guide','Resources','Search','All courses']],['Study tools',['Mixed review','Reference sheet','Mastery checks']]]){
    const nav=block.match(new RegExp(`<nav[^>]*aria-label="${label}"[^>]*>([\\s\\S]*?)<\\/nav>`))[1];
    const anchors=[...nav.matchAll(/<a\b([^>]*)>(.*?)<\/a>/g)];assert.deepEqual(anchors.map(a=>a[2]),labels,name);
    for(const a of html(nav).tags.filter(t=>t.tag==='a')){assert.ok(!a.attributes.href.startsWith('#'));if(a.attributes['aria-current'])assert.equal(new URL(a.attributes.href,'https://example.test/course/'+name).pathname,'/course/'+name);}
