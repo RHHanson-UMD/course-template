@@ -88,6 +88,26 @@ left edges within 1 px and a full-width column at 1280 px, prose near 75 charact
 Run it with `npm ci && npx playwright install chromium && npm run test:browser`. In a new course repository set
 `base` in `browser/site.config.mjs` to `/COURSE-CODE/`.
 
+### Browser tests
+
+The full suite also discovers every non-redirect HTML page for clean loads,
+console/local-request errors, overflow at 375 and 1280 px with culprit elements,
+serious/critical axe findings, keyboard focus, remembered themes, and a visible
+change on every page with controls in main. Interaction cases on pages without
+controls are skipped with a clear reason. Existing layout and brand specs remain.
+The browser job always reports; its scope filter skips Chromium installation
+when only docs, content metadata or Python tooling changed.
+
+Add per-figure readouts, original inputs, independently calculated expectations
+and reset actions to `browser/figures/index.mjs`; its commented example shows the
+shape. Every visualization page needs checks or a reason in `NO_CONTROLS`.
+Checks without a reset must be listed in `NO_RESET`. An absent visualizations
+folder is valid for this starter.
+
+Record a known defect by exact page and rule in `SITE.known`, with a reason and
+a follow-up issue. Keep the list exact: both new and disappearing findings fail.
+
+
 ## Navigation
 
 `site/assets/course-sequence.js` is the source for both the teaching order and
