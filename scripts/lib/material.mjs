@@ -29,7 +29,8 @@ export function sourceUsage(files, sourceData, sequence) {
     if(!source.title?.trim()||!source.license?.trim()||registry.has(source.url)||!/^https:\/\/[^\s]+$/.test(source.url))throw new Error('Invalid or duplicate open source');
     registry.set(source.url,source);
   }
-  const lessonNames=new Set(lessons(sequence,files).map(l=>l.href));
+  lessons(sequence,files);
+  const navigationUrls=new Set(['https://rhhanson-umd.github.io/']);
   const groups=[];
   for(const [name,text] of files){
     if(!name.endsWith('.html')||name==='resources.html')continue;
@@ -41,7 +42,7 @@ export function sourceUsage(files, sourceData, sequence) {
     for(const {tag,attributes:a} of html(text).tags){
       if(tag!=='a'||!a.href||!/^https?:\/\//i.test(a.href))continue;
       const url=a.href.replaceAll('&amp;','&');
-      if(registry.has(url)||'data-open-source' in a||(lessonNames.has(name)&&contentLinks.has(a.href))){
+      if(registry.has(url)||'data-open-source' in a||(contentLinks.has(a.href)&&!navigationUrls.has(url))){
         if(!registry.has(url))throw new Error(`${name}: source needs a title and licence: ${url}`);
         sources.set(url,registry.get(url));
       }

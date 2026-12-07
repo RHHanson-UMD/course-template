@@ -69,3 +69,29 @@ Run both generators and `npm test` before committing. The tests require the
 committed HTML to match fresh output, and check the wording in visible text and
 accessible labels. A standalone citation year is allowed. Preview resources
 and lesson navigation at 375 px and 1280 px before review.
+
+## Navigation
+
+`site/assets/course-sequence.js` is the source for both the teaching order and
+`courseNavigation`: Topics, Study guide, Resources and Search, followed by the
+lighter Study tools bar (Mixed review, Reference sheet and Mastery checks).
+The index Topics list and the study guide share the same ordered areas and
+topics. Each topic has matching reference and mastery anchors. Lesson and study
+pages put their section anchors in an On this page row, while lesson neighbours
+remain in the Builds on / Next bar.
+
+Run `npm run build:sequence` after changing the config. It generates the entire
+header and Study tools bar between `<!-- site-nav -->` and `<!-- /site-nav -->`
+on every HTML page, plus the study guide and shared-format search index. Never
+hand-edit this generated block. `node scripts/build-sequence.mjs --check` checks
+that all generated output is current without writing files. The search index
+can also be refreshed with `node scripts/build-search-index.js`.
+
+Retired URLs keep a small redirect page with the generated header, a canonical
+link, a zero-delay meta refresh and a visible destination link. Keep hidden
+aliases for old anchors, and use a small fragment-forwarding script to preserve
+those links on the replacement page. Redirect pages are excluded from search.
+
+Search defaults to This course. All courses combines the three public course
+indexes on the portal hostname, labels results by course and tolerates missing
+indexes. A local preview searches only its local index and displays that limit.
