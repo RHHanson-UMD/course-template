@@ -5,6 +5,10 @@
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "build:sequence": "node scripts/build-sequence.mjs",
-    "build:resources": "node scripts/build-resources.mjs"
+    "build:resources": "node scripts/build-resources.mjs",
+    "test:browser": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
   }
 }
