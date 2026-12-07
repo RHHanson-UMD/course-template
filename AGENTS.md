@@ -57,3 +57,4 @@ failure is not a blocker. Linux CI and a live Pages check decide readiness.
   only as a small scaffold, not a source of course-specific content.
 
 - Each section cites the textbook chapter or section it covers (where the course lists a textbook) and links at least one open source. Course sites show no dates and no lesson or lecture numbers. Order lessons in the course's teaching order (the sequence `site/assets/course-sequence.js` records). Parts are topic labels over consecutive runs of lessons. Match the course's notation, terminology, conventions and proof approach; where an open source uses a different convention, say so neutrally ("Some references write …; this page uses …"). Write all text, examples and figures as original work: never copy or closely paraphrase course documents, slide layouts, figures, worked examples, homework or exam material.
+- Never hand-edit the generated site-nav block; change the config and re-run the generator.

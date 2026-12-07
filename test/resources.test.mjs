@@ -29,5 +29,6 @@ test('resource inventory is fresh, deterministic, page-grouped and excludes navi
  const sources={sources:[...registry.sources,{url:'https://open.example/topic',title:'Topic',license:'CC0 1.0'}]};
  assert.ok(sourceUsage(changed,sources,courseSequence).some(g=>g.name==='about.html'));
  const bad=structuredClone(registry);bad.sources[0].license='';assert.throws(()=>resourcesOutput(files,bad));
+ const extra=new Map(files);extra.set('extra.html','<main><a href="https://open.example/unregistered">Reference</a></main>');assert.throws(()=>resourcesOutput(extra,registry));
  const unknown=new Map(files);unknown.set('practice.html',files.get('practice.html').replace('</main>','<a href="https://open.example/new">New</a></main>'));assert.throws(()=>resourcesOutput(unknown,registry));
 });

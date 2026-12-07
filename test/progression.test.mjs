@@ -29,6 +29,8 @@ test('running the generator twice leaves every committed site byte unchanged',()
  try{
   fs.cpSync(path.join(root,'site'),path.join(temp,'site'),{recursive:true});fs.cpSync(path.join(root,'content'),path.join(temp,'content'),{recursive:true});
   const before=readSite(path.join(temp,'site'));buildSequence(temp);assert.deepEqual(readSite(path.join(temp,'site')),before);buildSequence(temp);assert.deepEqual(readSite(path.join(temp,'site')),before);
+  const page=path.join(temp,'site/practice.html');fs.writeFileSync(page,fs.readFileSync(page,'utf8').replace('>Topics<','>Edited nav<'));
+  assert.throws(()=>buildSequence(temp,{check:true}),/need rebuilding/);
  }finally{fs.rmSync(temp,{recursive:true,force:true});}
 });
 test('nested lesson paths link relative to their own directory; unsafe or duplicate targets fail',()=>{
