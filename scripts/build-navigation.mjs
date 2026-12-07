@@ -22,6 +22,16 @@ export function topicGuide(parts=courseSequence){
  if(ids.some(id=>typeof id!=='string'||!/^[-a-z0-9]+$/.test(id))||new Set(ids).size!==ids.length)throw Error('Topics need unique safe anchor IDs');
  return parts.map(p=>`<section aria-labelledby="guide-${p.id}"><h2 id="guide-${p.id}">${e(p.title)}</h2><ul class="guide-topics">`+p.lessons.map(l=>`<li data-topic="${e(l.topic)}"><h3>${e(l.title)}</h3><div><a href="./${e(l.href)}">Lesson</a> · <a href="./review.html">Practice</a> · <a href="./reference.html#${e(l.topic)}">Reference</a> · <a href="./mastery.html#${e(l.topic)}">Mastery</a></div></li>`).join('')+'</ul></section>').join('\n');
 }
+/** Problems with a page's "On this page" row: it must follow the study-tools bar in a bare .container and hold at least 2 links. */
+export function onPageProblems(text,name='page'){
+ const rows=[...text.matchAll(/<nav class="on-this-page"/g)];if(!rows.length)return [];
+ const problems=[];if(rows.length>1)problems.push(name+': more than one on-this-page row');
+ if(name==='index.html')problems.push(name+': the index has no on-this-page row');
+ const block=text.match(/<\/nav>\n<!-- \/site-nav -->\n<!-- on-this-page --><div class="container"><nav class="on-this-page" aria-label="On this page">([\s\S]*?)<\/nav><\/div><!-- \/on-this-page -->/);
+ if(!block)problems.push(name+': row is not a direct child of the header-aligned .container after the study tools');
+ else if([...block[1].matchAll(/<a\b/g)].length<2)problems.push(name+': row has fewer than 2 links');
+ return problems;
+}
 export function navigationOutput(files,config=courseNavigation){
  const output=new Map();
  for(const [name,original] of files){
@@ -41,10 +51,15 @@ export function navigationOutput(files,config=courseNavigation){
     const label=(m[1]==='section'?rest.match(/^\s*<h[23][^>]*>([\s\S]*?)<\/h[23]>/)?.[1]:rest.match(/^([\s\S]*?)<\/h[23]>/)?.[1]||'')?.replace(/<[^>]*>/g,'').trim();
     if(a.id&&label&&!links.some(l=>l.id===a.id))links.push({id:a.id,label});
    }
-   const row=links.length?'<nav class="on-this-page" aria-label="On this page">'+links.map(l=>`<a href="#${e(l.id)}">${e(l.label)}</a>`).join('')+'</nav>':'';
-   if(text.includes('<!-- on-this-page -->'))text=managed(text,'on-this-page',row);
-   else text=text.replace(/(<main\b[^>]*>)/,'$1\n<!-- on-this-page -->\n'+row+'\n<!-- /on-this-page -->\n');
+   // The row sits right after the study-tools bar, in its own .container, so it lines up
+   // with the brand at every width; it is written only when the page has 2 or more sections.
+   text=text.replace(/\n?<!-- on-this-page -->[\s\S]*?<!-- \/on-this-page -->/,'');
+   if(links.length>=2){
+    const row='<div class="container"><nav class="on-this-page" aria-label="On this page">'+links.map(l=>`<a href="#${e(l.id)}">${e(l.label)}</a>`).join('')+'</nav></div>';
+    text=text.replace('<!-- /site-nav -->',()=>'<!-- /site-nav -->\n<!-- on-this-page -->'+row+'<!-- /on-this-page -->');
+   }
   }
+  const problems=onPageProblems(text,name);if(problems.length)throw Error(problems.join('\n'));
   output.set(name,text);
  }
  return output;

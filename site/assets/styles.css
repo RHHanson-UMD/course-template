@@ -64,10 +64,11 @@
 /* Uniform course navigation and study tools. */
 .study-tools{display:flex;flex-wrap:wrap;gap:.7rem 1.6rem;padding-block:.65rem;border-bottom:1px solid var(--line);font-size:.85rem;color:var(--muted)}
 .site-nav [aria-current=page],.study-tools [aria-current=page]{color:var(--mint);text-decoration:underline;text-underline-offset:.3em}
-.on-this-page{display:flex;flex-wrap:wrap;gap:.5rem 1rem;padding:.8rem 0;margin-bottom:1.5rem;border-bottom:1px solid var(--line);font-size:.85rem}
-.on-this-page a{color:var(--mint)}.study-page{max-width:900px;padding-block:2.5rem 5rem;overflow-wrap:anywhere}
+.on-this-page{display:flex;flex-wrap:wrap;gap:.6rem 1.25rem;padding-block:.75rem;margin-bottom:1.5rem;font-size:.88rem;color:var(--muted);border-bottom:1px solid var(--line)}
+.on-this-page a{color:var(--muted)}.on-this-page a:hover,.on-this-page a:focus-visible{color:var(--mint)}@media(max-width:600px){.on-this-page{gap:.6rem 1rem}}.study-page{max-width:900px;padding-block:2.5rem 5rem;overflow-wrap:anywhere}
 .study-page section{margin-block:1.8rem}.study-page label{display:block;margin-block:.7rem}.study-page a{text-decoration:underline;text-underline-offset:.2em}
 .guide-topics{list-style:none;padding:0}.guide-topics li{padding:1rem;border:1px solid var(--line);border-radius:.65rem;margin-block:.75rem}.guide-topics h3{margin-bottom:.6rem}
 #search-form{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}#search-form input,#search-form select{max-width:100%;padding:.6rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:.4rem}
 #search-results{padding-left:1.3rem}#search-results li{margin-block:1.5rem}#search-results p{color:var(--muted);font-size:.9rem}
 @media(max-width:700px){.nav-row{height:auto;min-height:72px;flex-wrap:wrap;padding-block:.8rem;gap:.7rem}.brand{font-size:.9rem}.site-nav{order:3;width:100%;margin:0;justify-content:space-between;gap:.5rem}.nav-actions{margin-left:auto}.study-tools{gap:.6rem 1rem}#search-form{align-items:stretch;flex-direction:column}}
+@media print{.study-tools,.on-this-page{display:none!important}}
