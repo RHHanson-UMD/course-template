@@ -64,6 +64,7 @@ for(const file of PAGES){
    return {brand:left('.site-header .brand'),studyTools:left('.study-tools a'),onThisPage:left('.on-this-page a'),main:contentLeft()};
   });
   expect(edges.brand,`${file}: header brand`).not.toBeNull();
+  expect(edges.main,`${file}: main content`).not.toBeNull();
   const off=Object.entries(edges).filter(([k,v])=>k!=='brand'&&v!==null&&Math.abs(v-edges.brand)>1).map(([k])=>k).sort();
   expect(off,`${file}: left edges not aligned with the brand at ${edges.brand}px: ${JSON.stringify(edges)}`).toEqual(known('align',file));
 
@@ -99,7 +100,8 @@ for(const file of ['index.html',STUDY_PAGE].filter(Boolean)){
  test(`${file}: Tab reaches the skip link and the primary navigation with visible focus`,async({page})=>{
   await page.goto(file);
   await page.keyboard.press('Tab');
-  if(await page.locator('.skip-link').count())expect(await page.evaluate(()=>document.activeElement?.classList.contains('skip-link'))).toBe(true);
+  await expect(page.locator('.skip-link')).toHaveCount(1);
+  expect(await page.evaluate(()=>document.activeElement?.classList.contains('skip-link'))).toBe(true);
   let inNav=false;
   for(let i=0;i<30&&!inNav;i++){await page.keyboard.press('Tab');inNav=await page.evaluate(()=>!!document.activeElement?.closest('.site-nav'));}
   expect(inNav,'Tab never reached .site-nav').toBe(true);
