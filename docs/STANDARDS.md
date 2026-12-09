@@ -15,13 +15,13 @@ full suite, and describe the bump in the PR. Do not silently modify vendored cod
 
 ## Course teaching order and citations
 
-Each section cites the textbook chapter or section it covers (where the course lists a textbook) and links at least one open source. Course sites show no dates and no lesson or lecture numbers. Order lessons in the course's teaching order (the sequence `site/assets/course-sequence.js` records). Parts are topic labels over consecutive runs of lessons. Match the course's notation, terminology, conventions and proof approach; where an open source uses a different convention, say so neutrally ("Some references write …; this page uses …"). Write all text, examples and figures as original work: never copy or closely paraphrase course documents, slide layouts, figures, worked examples, homework or exam material.
+Each section cites the textbook chapter or section it covers (where the course lists a textbook) and links at least one open source. Course sites show no dates and no lesson or lecture numbers. Order lessons in the course's teaching order (the order `content/course-plan.json` records). Parts are topic labels over consecutive runs of lessons. Match the course's notation, terminology, conventions and proof approach; where an open source uses a different convention, say so neutrally ("Some references write …; this page uses …"). Write all text, examples and figures as original work: never copy or closely paraphrase course documents, slide layouts, figures, worked examples, homework or exam material.
 
 ## Navigation
 
 Generate the primary nav (Topics, Study guide, Resources, Search) and the Study
-tools bar (Mixed review, Reference sheet, Mastery checks) from the config beside
-the lesson sequence. The header between the site-nav markers is generated and
+tools bar (Mixed review, Reference sheet, Mastery checks) from `courseNavigation`,
+and the topic order from `content/course-plan.json`. The header between the site-nav markers is generated and
 must never be hand-edited. Run the sequence generator and its `--check` mode.
 Topics and Study guide share one topic order; section anchors belong in the
 On this page row, while Builds on / Next stays at the foot of lessons.

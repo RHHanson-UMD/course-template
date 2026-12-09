@@ -53,6 +53,9 @@
 .part-heading{color:var(--mint);font-size:1.2rem;margin-top:2rem}
 .lesson-catalog{padding-left:1.25rem}.lesson-catalog li{margin:.65rem 0}
 .lesson-catalog a,.resources-page a,.source-citation a{text-decoration:underline;text-underline-offset:.2em}
+/* Lesson / Outline label on each topic (index, outline pages and outline reference entries); at least 11 px. */
+.topic-status{display:inline-block;font:700 11px/1.4 'Space Grotesk',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-left:.4rem;vertical-align:middle;white-space:nowrap}
+div.topic-status{margin:0 0 .6rem}p>.topic-status:first-child{margin:0 .4rem 0 0}
 .lesson-sequence{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);padding-top:1.5rem;margin-top:2rem}
 .lesson-sequence>*{flex:1 1 12rem;min-width:0;overflow-wrap:anywhere}
 .lesson-sequence>:last-child{text-align:right}.lesson-sequence a{color:var(--mint);text-decoration:underline}

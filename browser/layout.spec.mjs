@@ -3,13 +3,16 @@
 // lines stay near 75 characters. At 375 px nothing overflows horizontally. Runs on the home page, the study guide
 // and every lesson.
 import {test,expect} from '@playwright/test';
-import {existsSync,readdirSync} from 'node:fs';
+import {existsSync,readdirSync,readFileSync} from 'node:fs';
 import {SITE} from './site.config.mjs';
 
 const site=new URL('../site/',import.meta.url);
 const lessons=existsSync(new URL('visualizations/',site))
  ?readdirSync(new URL('visualizations/',site)).filter(f=>f.endsWith('.html')).map(f=>`visualizations/${f}`).sort():[];
-const PAGES=['index.html',...['study-guide.html'].filter(p=>existsSync(new URL(p,site))),...lessons];
+// Generated outline pages (site/topics/), skipping redirect stubs left when a topic became a lesson.
+const outlines=existsSync(new URL('topics/',site))
+ ?readdirSync(new URL('topics/',site)).filter(f=>f.endsWith('.html')&&!/http-equiv="refresh"/i.test(readFileSync(new URL(`topics/${f}`,site),'utf8'))).map(f=>`topics/${f}`).sort():[];
+const PAGES=['index.html',...['study-guide.html'].filter(p=>existsSync(new URL(p,site))),...lessons,...outlines];
 
 /** Content-box left edges, the main column's content width, the header column's width, and prose lines wider than
  *  76 characters of their own font. On the home page main is full-bleed, so its first .container stands for it. */
@@ -48,5 +51,31 @@ for(const file of PAGES){
   const px=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
   // A page listed in SITE.known.overflow is a known defect, checked by the smoke tests.
   if(!(SITE.known?.overflow?.[file]??[]).includes('375'))expect(px,`${file}: horizontal overflow at 375 px`).toBeLessThanOrEqual(0);
+ });
+}
+
+// Lesson / Outline labels on the index and outline pages: at least 10 px text, inside the screen, and never on top of
+// the topic link or another label, at both widths.
+for(const file of ['index.html',...outlines])for(const width of [375,1280]){
+ test(`labels: ${file} at ${width} px are at least 10 px and overlap nothing`,async({page})=>{
+  await page.setViewportSize({width,height:900});
+  await page.goto(file);
+  const found=await page.evaluate(()=>{
+   const labels=[...document.querySelectorAll('main .topic-status')].filter(e=>e.getClientRects().length),w=document.documentElement.clientWidth;
+   const hit=(a,b)=>a.left<b.right-0.5&&b.left<a.right-0.5&&a.top<b.bottom-0.5&&b.top<a.bottom-0.5;
+   const problems=[];
+   for(const [i,l] of labels.entries()){
+    const r=l.getBoundingClientRect(),size=parseFloat(getComputedStyle(l).fontSize),text=l.textContent.trim();
+    if(!['Lesson','Outline'].includes(text))problems.push(`label text "${text}"`);
+    if(size<10)problems.push(`${text} label ${size} px`);
+    if(r.left<-0.5||r.right>w+0.5)problems.push(`${text} label outside the screen`);
+    const link=l.closest('li')?.querySelector('a');
+    if(link)for(const box of link.getClientRects())if(hit(r,box))problems.push(`${text} label overlaps "${link.textContent.trim()}"`);
+    for(const other of labels.slice(i+1))if(hit(r,other.getBoundingClientRect()))problems.push(`${text} label overlaps another label`);
+   }
+   return {count:labels.length,problems};
+  });
+  expect(found.count,`${file}: labels shown`).toBeGreaterThan(0);
+  expect(found.problems,`${file}: label problems`).toEqual([]);
  });
 }

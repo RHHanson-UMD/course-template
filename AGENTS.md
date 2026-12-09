@@ -7,11 +7,12 @@ This repository is a starter for **one independent new course website per reposi
 0. **First, open the project-manager issue** in the new course repository from `.github/ISSUE_TEMPLATE/project-manager.md`. Keep it open; it is the single place where progress is tracked. Update it with a checkpoint comment after each merge batch (main SHA, checks, verified deployment, merged PRs, next actions), and link every other issue and PR from it.
 1. Confirm `Settings > General > Template repository` is enabled for this starter (not verifiable by the presence of source files).
 2. Use **Use this template**, create a distinct repository and course chat; do not merge course repos.
-3. Update all `COURSE-XXX`, `Course Title`, description, topic placeholder and GitHub source link strings in `site/index.html`.
-4. Verify `site/assets/course.js` theme toggle, CSS variables, back-to-portal links, mobile/keyboard support and correct Pages subpath.
-5. Set **Settings > Pages > Source: GitHub Actions** in the generated course repo, test the `site/` artifact, confirm actual Pages deployment and live URL.
-6. Request a separate portal change to `content/courses.json` from the main/shared infrastructure chat; rebuild portal with `scripts/build.py`.
-7. Add original source-verified modules with their own pure math and independent tests. Share reusable math via `learning-core` only with tested, pinned compatibility.
+3. Fill in the plan first: every topic in `content/course-plan.json`, in our own words, marked `outline` until taught (README, Plugging in a syllabus); then run `npm run build:sequence`.
+4. Update all `COURSE-XXX`, `Course Title`, description, topic placeholder and GitHub source link strings in `site/index.html`.
+5. Verify `site/assets/course.js` theme toggle, CSS variables, back-to-portal links, mobile/keyboard support and correct Pages subpath.
+6. Set **Settings > Pages > Source: GitHub Actions** in the generated course repo, test the `site/` artifact, confirm actual Pages deployment and live URL.
+7. Request a separate portal change to `content/courses.json` from the main/shared infrastructure chat; rebuild portal with `scripts/build.py`.
+8. Add original source-verified modules with their own pure math and independent tests. Share reusable math via `learning-core` only with tested, pinned compatibility.
 
 ## Engineering, publication and reporting
 
@@ -56,5 +57,5 @@ failure is not a blocker. Linux CI and a live Pages check decide readiness.
 - Keep one pure generator per figure with independent checks; use the review page
   only as a small scaffold, not a source of course-specific content.
 
-- Each section cites the textbook chapter or section it covers (where the course lists a textbook) and links at least one open source. Course sites show no dates and no lesson or lecture numbers. Order lessons in the course's teaching order (the sequence `site/assets/course-sequence.js` records). Parts are topic labels over consecutive runs of lessons. Match the course's notation, terminology, conventions and proof approach; where an open source uses a different convention, say so neutrally ("Some references write …; this page uses …"). Write all text, examples and figures as original work: never copy or closely paraphrase course documents, slide layouts, figures, worked examples, homework or exam material.
+- Each section cites the textbook chapter or section it covers (where the course lists a textbook) and links at least one open source. Course sites show no dates and no lesson or lecture numbers. Order lessons in the course's teaching order (the order `content/course-plan.json` records). Parts are topic labels over consecutive runs of lessons. Match the course's notation, terminology, conventions and proof approach; where an open source uses a different convention, say so neutrally ("Some references write …; this page uses …"). Write all text, examples and figures as original work: never copy or closely paraphrase course documents, slide layouts, figures, worked examples, homework or exam material.
 - Never hand-edit the generated site-nav block; change the config and re-run the generator.
