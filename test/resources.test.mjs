@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {courseSequence} from '../site/assets/course-sequence.js';
+import {courseSequence} from '../scripts/lib/plan.mjs';
 import {resourcesOutput} from '../scripts/build-resources.mjs';
 import {sourceUsage} from '../scripts/lib/material.mjs';
 import {html} from './lib/html.mjs';
@@ -19,7 +19,7 @@ test('all lesson references appear with licences under their page on Resources',
   const group=[...resources.matchAll(/<section><h3>[\s\S]*?<\/section>/g)].map(m=>m[0]).find(s=>s.includes(`href="./${l.href}"`));assert.ok(group,l.href);
   for(const url of urls){const source=registry.sources.find(s=>s.url===url);assert.ok(source,url);assert.ok(source.license.trim());assert.ok(group.includes(`href="${url}"`));assert.ok(group.includes(source.license));}
  }
- for(const [name,text] of files)if(name.endsWith('.html'))assert.match(text.match(/<nav[^>]*aria-label="Primary"[\s\S]*?<\/nav>/)[0],/href="\.\/resources.html"/,name);
+ for(const [name,text] of files)if(name.endsWith('.html')){const nav=text.match(/<nav[^>]*aria-label="Primary"[\s\S]*?<\/nav>/)[0];assert.ok([...nav.matchAll(/href="([^"]+)"/g)].some(m=>new URL(m[1],'https://example.test/c/'+name).pathname==='/c/resources.html'),name);}
  assert.match(files.get('index.html'),/>Course resources →/);
 });
 test('resource inventory is fresh, deterministic, page-grouped and excludes navigation',()=>{

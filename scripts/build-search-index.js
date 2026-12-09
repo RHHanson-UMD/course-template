@@ -1,11 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {courseSequence,courseNavigation} from '../site/assets/course-sequence.js';
+import {courseNavigation} from '../site/assets/course-sequence.js';
+import {courseSequence} from './lib/plan.mjs';
 import {readSite} from './lib/material.mjs';
 const ROOT=fileURLToPath(new URL('../',import.meta.url));
 export const plain=text=>text.replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/&(?:nbsp|#160);/g,' ').replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(+n)).replace(/&(?:quot|#34);/g,'"').replace(/\s+/g,' ').trim();
 export function searchIndex(files,parts=courseSequence,config=courseNavigation){
+ // Lesson and outline pages in plan order; redirect stubs are skipped below.
  const areas=new Map(parts.flatMap(p=>p.lessons.map(l=>[l.href,p.title])));
  const names=[...new Set([...areas.keys(),'study-guide.html','review.html','reference.html','mastery.html','resources.html'])];
  const entries=[];

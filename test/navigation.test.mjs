@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {readSite} from './lib/pages.mjs';
 import {html} from './lib/html.mjs';
-import {courseSequence} from '../site/assets/course-sequence.js';
+import {coursePlan,planTopics,outlineHref} from '../scripts/lib/plan.mjs';
 import {navigationOutput,header,onPageProblems} from '../scripts/build-navigation.mjs';
 import fs from 'node:fs';
 const root=fileURLToPath(new URL('../',import.meta.url)),files=readSite(path.join(root,'site'));
@@ -25,15 +25,28 @@ test('every HTML page shares exactly one normalized header and study-tools block
   assert.doesNotMatch(text,/https:\/\/rhhanson-umd.github.io\/(?:resources.html|#resources)/);
  }
 });
-test('Topics and study guide have identical configured area and topic order with all tool links',()=>{
+test('Topics and study guide have identical planned area and topic order with the links each topic has',()=>{
  const catalog=files.get('index.html').split('<!-- lesson-catalog -->')[1],guide=files.get('study-guide.html').split('<!-- study-guide -->')[1];
- const ids=s=>[...s.matchAll(/data-topic="([^"]+)"/g)].map(m=>m[1]);const expected=courseSequence.flatMap(p=>p.lessons.map(l=>l.topic));assert.deepEqual(ids(catalog),expected);assert.deepEqual(ids(guide),expected);
- assert.deepEqual([...guide.matchAll(/<h2[^>]*>(.*?)<\/h2>/g)].map(m=>m[1]),courseSequence.map(p=>p.title));
- for(const p of courseSequence)for(const l of p.lessons){const row=guide.match(new RegExp(`<li data-topic="${l.topic}">([\\s\\S]*?)<\\/li>`))[1];assert.deepEqual([...row.matchAll(/<a[^>]*>(.*?)<\/a>/g)].map(m=>m[1]),['Lesson','Practice','Reference','Mastery']);assert.ok(files.get('reference.html').includes(`id="${l.topic}"`));assert.ok(files.get('mastery.html').includes(`id="${l.topic}"`));}
+ const ids=s=>[...s.matchAll(/data-topic="([^"]+)"/g)].map(m=>m[1]);const topics=planTopics(coursePlan),expected=topics.map(t=>t.id);assert.deepEqual(ids(catalog),expected);assert.deepEqual(ids(guide),expected);
+ assert.deepEqual([...guide.matchAll(/<h2[^>]*>(.*?)<\/h2>/g)].map(m=>m[1]),coursePlan.parts.map(p=>p.title));
+ assert.ok(topics.some(t=>t.status==='outline'),'the starter plan shows an outline topic');
+ for(const t of topics){
+  const row=guide.match(new RegExp(`<li data-topic="${t.id}">([\\s\\S]*?)<\\/li>`))[1],labels=[...row.matchAll(/<a[^>]*>(.*?)<\/a>/g)].map(m=>m[1]);
+  assert.ok(files.get('reference.html').includes(`id="${t.id}"`),t.id);
+  if(t.status==='lesson'){
+   // Mastery anchors are checked for lesson topics only; an outline topic has no checks yet to link.
+   assert.deepEqual(labels,['Lesson','Practice','Reference','Mastery']);assert.ok(files.get('mastery.html').includes(`id="${t.mastery??t.id}"`),t.id);
+   if(t.review)assert.ok(files.get('review.html').includes(`id="${t.review}"`),t.id);
+  }else{
+   assert.deepEqual(labels,['Outline','Reference']);assert.match(row,new RegExp(`href="./${outlineHref(t.id)}"`));
+  }
+ }
 });
 test('in-page navigation follows section order and --check detects generated drift',()=>{
  for(const name of ['practice.html','study-guide.html'])assert.doesNotMatch(files.get(name),/class="on-this-page"/,name);
- for(const name of ['review.html','reference.html','mastery.html','resources.html']){
+ const outlines=planTopics(coursePlan).filter(t=>t.status==='outline').map(t=>outlineHref(t.id));
+ for(const name of outlines)assert.deepEqual([...files.get(name).match(/<nav class="on-this-page"[^>]*>([\s\S]*?)<\/nav>/)[1].matchAll(/>([^<]+)<\/a>/g)].map(m=>m[1]),['Summary','Sources'],name);
+ for(const name of ['review.html','reference.html','mastery.html','resources.html',...outlines]){
   const text=files.get(name),nav=text.match(/<nav class="on-this-page"[^>]*>([\s\S]*?)<\/nav>/);assert.ok(nav,name);
   const links=html(nav[1]).tags.filter(t=>t.tag==='a');const positions=links.map(l=>text.indexOf(`id="${l.attributes.href.slice(1)}"`));assert.deepEqual(positions,[...positions].sort((a,b)=>a-b));assert.ok(positions.every(n=>n>0));
  }

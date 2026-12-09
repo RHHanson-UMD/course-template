@@ -54,6 +54,11 @@ export function sourceUsage(files, sourceData, sequence) {
   }
   return groups;
 }
+/** Writes each output; a null output removes that file. */
 export function writeOutputs(root, outputs) {
-  for(const [name,text] of outputs)fs.writeFileSync(path.join(root,'site',name),text,{encoding:'utf8'});
+  for(const [name,text] of outputs){
+    const file=path.join(root,'site',name);
+    if(text===null){fs.rmSync(file,{force:true});continue;}
+    fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,text,{encoding:'utf8'});
+  }
 }

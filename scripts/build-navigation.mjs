@@ -1,5 +1,6 @@
 import path from 'node:path';
-import {courseNavigation,courseSequence} from '../site/assets/course-sequence.js';
+import {courseNavigation} from '../site/assets/course-sequence.js';
+import {coursePlan,outlineHref,topicHref} from './lib/plan.mjs';
 import {escape as e} from './lib/material.mjs';
 import {attrs} from '../test/lib/html.mjs';
 export function managed(text,name,body){
@@ -17,10 +18,13 @@ export function header(page,config=courseNavigation){
  const item=x=>`<a href="${e(relativeHref(page,x.href))}"${page===x.href.split('#')[0]?' aria-current="page"':''}>${e(x.label)}</a>`;
  return `<header class="site-header"><div class="container nav-row"><div class="brand"><a class="brand-mark" href="https://rhhanson-umd.github.io/" aria-label="RHH. Learning Lab home: all courses">RHH<span>.</span></a><a class="brand-label" href="${e(relativeHref(page,'index.html'))}"><strong>${e(config.brand.split(' / ')[0])}</strong><small>Learning Lab · RHHanson / UMD</small></a></div><nav class="site-nav" aria-label="Primary">${config.primary.map(item).join('')}<a href="https://rhhanson-umd.github.io/">All courses</a></nav><div class="nav-actions"><button class="theme-button" id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">&#9790;</button><a class="nav-github" href="${e(config.source)}" target="_blank" rel="noopener noreferrer">Source ↗</a></div></div></header>\n<nav class="study-tools container" aria-label="Study tools">${config.tools.map(item).join('')}</nav>`;
 }
-export function topicGuide(parts=courseSequence){
- const ids=parts.flatMap(p=>p.lessons.map(l=>l.topic));
- if(ids.some(id=>typeof id!=='string'||!/^[-a-z0-9]+$/.test(id))||new Set(ids).size!==ids.length)throw Error('Topics need unique safe anchor IDs');
- return parts.map(p=>`<section aria-labelledby="guide-${p.id}"><h2 id="guide-${p.id}">${e(p.title)}</h2><ul class="guide-topics">`+p.lessons.map(l=>`<li data-topic="${e(l.topic)}"><h3>${e(l.title)}</h3><div><a href="./${e(l.href)}">Lesson</a> · <a href="./review.html">Practice</a> · <a href="./reference.html#${e(l.topic)}">Reference</a> · <a href="./mastery.html#${e(l.topic)}">Mastery</a></div></li>`).join('')+'</ul></section>').join('\n');
+/** Study guide: every topic in plan order. A lesson topic links its lesson, practice, reference entry and mastery
+ *  checks; an outline topic links only what exists for it, its outline page and reference entry. */
+export function topicGuide(plan=coursePlan){
+ const links=t=>t.status==='lesson'
+  ?`<a href="./${e(topicHref(t))}">Lesson</a> · <a href="./review.html${t.review?'#'+e(t.review):''}">Practice</a> · <a href="./reference.html#${e(t.id)}">Reference</a> · <a href="./mastery.html#${e(t.mastery??t.id)}">Mastery</a>`
+  :`<a href="./${e(outlineHref(t.id))}">Outline</a> · <a href="./reference.html#${e(t.id)}">Reference</a>`;
+ return plan.parts.map(p=>`<section aria-labelledby="guide-${p.id}"><h2 id="guide-${p.id}">${e(p.title)}</h2><ul class="guide-topics">`+p.topics.map(t=>`<li data-topic="${e(t.id)}"><h3>${e(t.title)}</h3><div>${links(t)}</div></li>`).join('')+'</ul></section>').join('\n');
 }
 /** Problems with a page's "On this page" row: it must follow the study-tools bar in a bare .container and hold at least 2 links. */
 export function onPageProblems(text,name='page'){

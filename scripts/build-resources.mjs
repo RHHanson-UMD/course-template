@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {courseSequence} from '../site/assets/course-sequence.js';
 import {escape as e,readSite,replaceBlock,sourceUsage,writeOutputs} from './lib/material.mjs';
+import {courseSequence} from './lib/plan.mjs';
 const ROOT=fileURLToPath(new URL('../',import.meta.url));
 export function resourcesOutput(files, sources, sequence=courseSequence) {
   const groups=sourceUsage(files,sources,sequence);

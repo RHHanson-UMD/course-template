@@ -34,3 +34,11 @@ export function inspectedText(source){
   return fields.concat(visible).map(s=>decode(s).replace(/\s+/g,' '));
 }
 export function prohibitedWording(source){return inspectedText(source).flatMap(text=>rules.flatMap(rule=>text.match(rule)?.[0]||[]));}
+// Course-plan text and outline pages label a topic only "Outline" or "Lesson": no schedule or progress wording.
+const statusRules=[
+  /\bplanned\b/i,/\bcoming\s+soon\b/i,/\bnot\s+yet\b/i,/\bpending\b/i,/\bupcoming\b/i,/\bTBD\b|\bTBA\b/,
+  /\bto\s+be\s+(?:added|written|covered|announced)\b/i,/\bweek\s+\d+\b/i,/\b(?:this|next|last)\s+(?:week|semester|term)\b/i,
+  /\b(?:later|earlier)\s+in\s+the\s+(?:course|semester|term)\b/i,/\bsyllabus\b/i,
+];
+/** Schedule and status phrases found in visible text, accessible fields and the title, plus the date rules. */
+export function outlineWording(source){return [...prohibitedWording(source),...inspectedText(source).flatMap(text=>statusRules.flatMap(rule=>text.match(rule)?.[0]||[]))];}
