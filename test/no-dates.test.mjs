@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import {readSite} from './lib/pages.mjs';
 import {prohibitedWording} from './lib/no-dates.mjs';
+import {readFileSync as readHomepage} from 'node:fs';
 // Deliberately no page exceptions. Metadata in content/figures.json is not HTML.
 const EXCLUSIONS = [];
 test('site wording has no dates or numbered lessons',()=>{
@@ -22,4 +23,16 @@ test('fractions, mathematical expressions and citation years are allowed',()=>{
  for(const value of ['1/2','3/4','P = 2/3','n/2','O(n^2/4)','1/(N−k)','CLRS (2009)','P(A) = 1/2 and 3/4 of trials']){
   for(const source of [`<p>${value}</p>`,`<title>${value}</title>`,`<meta name="description" content="${value}">`,...['alt','title','aria-label'].map(a=>`<img ${a}="${value}">`)])assert.deepEqual(prohibitedWording(source),[],source);
  }
+});
+
+test('section labels on the homepage carry no "NN / " numbering',()=>{
+ const html=readHomepage(new URL('../site/index.html',import.meta.url),'utf8');
+ const labels=[...html.matchAll(/class="section-label"[^>]*>([^<]*)</g)].map(m=>m[1].trim());
+ assert.ok(labels.length>0,'index.html has no section labels');
+ for(const label of labels)assert.doesNotMatch(label,/^\d+\s*\/\s/,label);
+});
+
+test('a numbered section label right after "Lesson" reads as a lesson number',()=>{
+ assert.ok(prohibitedWording('<p>Lesson</p><div>03 / EXTRA RESOURCES</div>').length);
+ assert.deepEqual(prohibitedWording('<p>Lesson</p><div>EXTRA RESOURCES</div>'),[]);
 });
